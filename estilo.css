@@ -577,3 +577,28 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* Ajuste do botão do WhatsApp e da largura no celular */
+@media (max-width: 768px) {
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .whatsapp-flutuante,
+  #btn-whatsapp-flutuante,
+  header .btn-whatsapp,
+  header a[href*="whatsapp"],
+  header a[href*="wa.me"] {
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    white-space: normal;
+  }
+
+  .whatsapp-flutuante,
+  #btn-whatsapp-flutuante {
+    right: 12px;
+    bottom: 12px;
+  }
+}
