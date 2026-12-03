@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento Faça Você Mesmo | CN Empreendimentos</title>
+  <link rel="stylesheet" href="estilo.css" />
+  <style>
+    .box-orcamento-faca-voce {
+      background: #fffdf9;
+      border: 1px solid #d8c39e;
+      border-radius: 10px;
+      padding: 24px;
+      margin: 24px auto;
+      max-width: 920px;
+      color: #24170e;
+      box-shadow: 0 4px 16px rgba(20, 13, 8, 0.08);
+    }
+    .cabecalho-simulador h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: #2b1a0e;
+    }
+    .cabecalho-simulador p {
+      margin: 0;
+      color: #4d3624;
+      line-height: 1.5;
+    }
+    .barra-presets {
+      margin-top: 18px;
+      padding: 14px;
+      background: #f6efe2;
+      border-radius: 8px;
+      border: 1px solid #e2cfa9;
+    }
+    .barra-presets-titulo {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: #3b2618;
+    }
+    .botoes-simulacao {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-preset-servico {
+      padding: 8px 12px;
+      border: 1px solid #8c5a2b;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #2b1a0e;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-preset-servico:hover,
+    .btn-preset-servico.ativo {
+      background: #3b2618;
+      color: #ffffff;
+    }
+    .dica-servico-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fbf6ec;
+      border-left: 4px solid #8c5a2b;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #3b2618;
+    }
+    .grid-form-orcamento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .campo-orcamento {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .campo-orcamento label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #2b1a0e;
+    }
+    .campo-orcamento input,
+    .campo-orcamento select,
+    .campo-orcamento textarea {
+      padding: 10px 12px;
+      border: 1px solid #b99c6b;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #ffffff;
+      color: #1d130c;
+    }
+    .campo-full {
+      grid-column: 1 / -1;
+    }
+    .resumo-gerado-box {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f6efe2;
+      border-left: 4px solid #8c5a2b;
+      border-radius: 6px;
+    }
+    .resumo-gerado-box pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      margin: 10px 0 0;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: #1f140c;
+    }
+    .acoes-orcamento {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn-acao-orcamento {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-whatsapp-envio {
+      background: #1f8a4c;
+      color: #ffffff;
+    }
+    .btn-copiar-resumo {
+      background: #3b2618;
+      color: #ffffff;
+    }
+    .btn-limpar-campos {
+      background: #e6d7bc;
+      color: #2b1a0e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="cabecalho-box">
+      <div class="cabecalho-direita">
+        <div class="banner-topo-perguntas" aria-label="Chamada para orçamento">
+          <span class="banner-topo-frase">Orçamento Faça Você Mesmo</span>
+          <span class="banner-topo-sub">Simule e monte os dados do seu serviço em poucos passos</span>
+        </div>
+        <nav class="navegacao">
+          <a href="index.html">Página Inicial</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="box-orcamento-faca-voce" aria-label="Simulador de orçamento faça você mesmo">
+        <div class="cabecalho-simulador">
+          <h1>Simulador e Pedido de Orçamento — Faça Você Mesmo</h1>
+          <p>Escolha um dos serviços descritos no site para carregar uma simulação exemplo ou preencha os campos com as medidas e necessidades da sua obra para gerar o resumo pronto para WhatsApp.</p>
+        </div>
+
+        <div class="barra-presets">
+          <span class="barra-presets-titulo">Carregar simulação pronta por serviço do site:</span>
+          <div class="botoes-simulacao" role="group" aria-label="Simulações por serviço">
+            <button type="button" class="btn-preset-servico ativo" data-preset="premoldada">Construção / Casa Pré-Moldada</button>
+            <button type="button" class="btn-preset-servico" data-preset="pergolado">Pergolados</button>
+            <button type="button" class="btn-preset-servico" data-preset="deck">Decks</button>
+            <button type="button" class="btn-preset-servico" data-preset="escada">Escadas</button>
+            <button type="button" class="btn-preset-servico" data-preset="reforma">Reformas e Carpintaria</button>
+          </div>
+          <div id="dica-servico-atual" class="dica-servico-box"></div>
+        </div>
+
+        <form id="form-orcamento-faca-voce" class="grid-form-orcamento">
+          <div class="campo-orcamento">
+            <label for="nome-cliente">Seu nome</label>
+            <input type="text" id="nome-cliente" placeholder="Ex.: Carlos Eduardo" />
+          </div>
+
+          <div class="campo-orcamento">
+            <label for="bairro-obra">Bairro / Cidade</label>
+            <input type="text" id="bairro-obra" placeholder="Ex.: Maricá - RJ" />
+          </div>
+
+          <div class="campo-orcamento">
+            <label for="tipo-servico">Tipo de serviço</label>
+            <select id="tipo-servico">
+              <option value="Construção / Casa Pré-Moldada">Construção / Casa Pré-Moldada</option>
+              <option value="Pergolados">Pergolados</option>
+              <option value="Decks">Decks</option>
+              <option value="Escadas">Escadas</option>
+              <option value="Reformas e Carpintaria">Reformas e Carpintaria</option>
+            </select>
+          </div>
+
+          <div class="campo-orcamento">
+            <label for="medida-estimada">Medida aproximada / Área ou Dimensões</label>
+            <input type="text" id="medida-estimada" placeholder="Ex.: 60 m² ou 4,00 m x 3,50 m" />
+          </div>
+
+          <div class="campo-orcamento">
+            <label for="prazo-desejado">Previsão para iniciar</label>
+            <select id="prazo-desejado">
+              <option value="O quanto antes">O quanto antes</option>
+              <option value="Nos próximos 30 dias">Nos próximos 30 dias</option>
+              <option value="Apenas cotação / planejamento">Apenas cotação / planejamento</option>
+            </select>
+          </div>
+
+          <div class="campo-orcamento">
+            <label for="material-preferencia">Preferência de material / acabamento</label>
+            <input type="text" id="material-preferencia" placeholder="Ex.: Placas pré-moldadas, madeira nobre, alumínio/ACM..." />
+          </div>
+
+          <div class="campo-orcamento campo-full">
+            <label for="detalhes-obra">Detalhes da obra ou serviço (faça seu próprio briefing)</label>
+            <textarea id="detalhes-obra" rows="4" placeholder="Descreva o local, acesso, condições existentes e o que deseja executar..."></textarea>
+          </div>
+        </form>
+
+        <div class="resumo-gerado-box">
+          <strong>Resumo gerado automaticamente para envio:</strong>
+          <pre id="texto-resumo-orcamento"></pre>
+        </div>
+
+        <div class="acoes-orcamento">
+          <a id="link-enviar-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-acao-orcamento btn-whatsapp-envio">
+            Enviar Resumo pelo WhatsApp
+          </a>
+          <button type="button" id="btn-copiar-texto" class="btn-acao-orcamento btn-copiar-resumo">
+            Copiar Resumo
+          </button>
+          <button type="button" id="btn-limpar-campos" class="btn-acao-orcamento btn-limpar-campos">
+            Limpar Campos
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Substitua pelo número oficial com DDI e DDD (apenas números, ex.: 5521999999999)
+      var TELEFONE_WHATSAPP = "5521999999999";
+
+      var SIMULACOES = {
+        premoldada: {
+          nome: "Carlos Eduardo",
+          local: "Maricá - RJ",
+          servico: "Construção / Casa Pré-Moldada",
+          medida: "60 m²",
+          prazo: "Nos próximos 30 dias",
+          material: "Elementos pré-moldados de concreto com cobertura e fechamentos",
+          detalhes: "Terreno com acesso para carga e içamento; desejo orçamento para estrutura, montagem e acabamentos.",
+          dica: "Simulação — Construção / Casa Pré-Moldada: informe área aproximada (m²), condições de acesso ao terreno e se precisa apenas da estrutura ou execução completa."
+        },
+        pergolado: {
+          nome: "Mariana Alves",
+          local: "Barra da Tijuca - RJ",
+          servico: "Pergolados",
+          medida: "4,00 m x 3,50 m (14 m²)",
+          prazo: "O quanto antes",
+          material: "Madeira nobre ou estrutura em alumínio com acabamento externo",
+          detalhes: "Área externa nos fundos; avaliar opções com ou sem cobertura e acabamento resistente ao tempo.",
+          dica: "Simulação — Pergolados: informe largura x comprimento, altura livre e preferência entre madeira ou estrutura metálica/alumínio e tipo de cobertura."
+        },
+        deck: {
+          nome: "Rafael Gomes",
+          local: "Maricá - RJ",
+          servico: "Decks",
+          medida: "18 m²",
+          prazo: "Nos próximos 30 dias",
+          material: "Madeira tratada / madeira nobre para área externa com proteção",
+          detalhes: "Instalação em área de lazer; verificar necessidade de base/barrado e acabamento de bordas.",
+          dica: "Simulação — Decks: informe a metragem quadrada, o estado atual do piso/base e se haverá degraus ou integração com piscina/jardim."
+        },
+        escada: {
+          nome: "Patrícia Mendes",
+          local: "Búzios - RJ",
+          servico: "Escadas",
+          medida: "Pé-direito de 2,90 m",
+          prazo: "Apenas cotação / planejamento",
+          material: "Estrutura em concreto / degraus com acabamento a definir",
+          detalhes: "Verificar espaço disponível para lance reto, em L ou em U, largura dos degraus e guarda-corpo.",
+          dica: "Simulação — Escadas: informe a altura entre pisos (pé-direito), o espaço disponível no local e o formato desejado (reta, em L ou em U)."
+        },
+        reforma: {
+          nome: "Bruno Carvalho",
+          local: "Maricá - RJ",
+          servico: "Reformas e Carpintaria",
+          medida: "6,00 m x 4,50 m (27 m²)",
+          prazo: "O quanto antes",
+          material: "Serviços de carpintaria, cobertura, telhado, calhas e acabamentos",
+          detalhes: "Reforma e ampliação de área de convivência; informar o que já existe no local e o que precisa ser montado ou trocado.",
+          dica: "Simulação — Reformas e Carpintaria: descreva os serviços desejados (telhado, calhas, estruturas de madeira, ajustes ou reformas) e as medidas principais."
+        }
+      };
+
+      var idsCampos = [
+        "nome-cliente",
+        "bairro-obra",
+        "tipo-servico",
+        "medida-estimada",
+        "prazo-desejado",
+        "material-preferencia",
+        "detalhes-obra"
+      ];
+
+      var previaEl = document.getElementById("texto-resumo-orcamento");
+      var linkZap = document.getElementById("link-enviar-whatsapp");
+      var btnCopiar = document.getElementById("btn-copiar-texto");
+      var btnLimpar = document.getElementById("btn-limpar-campos");
+      var dicaEl = document.getElementById("dica-servico-atual");
+      var botoesPreset = document.querySelectorAll(".btn-preset-servico");
+
+      function atualizarResumo() {
+        var nome = document.getElementById("nome-cliente").value.trim() || "Não informado";
+        var local = document.getElementById("bairro-obra").value.trim() || "Não informado";
+        var servico = document.getElementById("tipo-servico").value;
+        var medida = document.getElementById("medida-estimada").value.trim() || "A combinar";
+        var prazo = document.getElementById("prazo-desejado").value;
+        var material = document.getElementById("material-preferencia").value.trim() || "A definir";
+        var detalhes = document.getElementById("detalhes-obra").value.trim() || "Sem observações extras.";
+
+        var texto =
+          "Olá! Vim pelo site da CN Empreendimentos (Orçamento Faça Você Mesmo):\n\n" +
+          "• Nome: " + nome + "\n" +
+          "• Local: " + local + "\n" +
+          "• Serviço: " + servico + "\n" +
+          "• Medida / Área: " + medida + "\n" +
+          "• Prazo: " + prazo + "\n" +
+          "• Material / Acabamento: " + material + "\n" +
+          "• Detalhes: " + detalhes;
+
+        previaEl.textContent = texto;
+        linkZap.href = "https://wa.me/" + TELEFONE_WHATSAPP + "?text=" + encodeURIComponent(texto);
+      }
+
+      function aplicarSimulacao(chave) {
+        var dados = SIMULACOES[chave];
+        if (!dados) return;
+
+        document.getElementById("nome-cliente").value = dados.nome;
+        document.getElementById("bairro-obra").value = dados.local;
+        document.getElementById("tipo-servico").value = dados.servico;
+        document.getElementById("medida-estimada").value = dados.medida;
+        document.getElementById("prazo-desejado").value = dados.prazo;
+        document.getElementById("material-preferencia").value = dados.material;
+        document.getElementById("detalhes-obra").value = dados.detalhes;
+        dicaEl.textContent = dados.dica;
+
+        botoesPreset.forEach(function (btn) {
+          btn.classList.toggle("ativo", btn.getAttribute("data-preset") === chave);
+        });
+
+        atualizarResumo();
+      }
+
+      botoesPreset.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          aplicarSimulacao(btn.getAttribute("data-preset"));
+        });
+      });
+
+      idsCampos.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", atualizarResumo);
+          el.addEventListener("change", atualizarResumo);
+        }
+      });
+
+      if (btnCopiar) {
+        btnCopiar.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(previaEl.textContent).then(function () {
+              btnCopiar.textContent = "Resumo Copiado!";
+              setTimeout(function () {
+                btnCopiar.textContent = "Copiar Resumo";
+              }, 2000);
+            });
+          }
+        });
+      }
+
+      if (btnLimpar) {
+        btnLimpar.addEventListener("click", function () {
+          document.getElementById("form-orcamento-faca-voce").reset();
+          botoesPreset.forEach(function (btn) {
+            btn.classList.remove("ativo");
+          });
+          dicaEl.textContent = "Campos limpos: preencha os dados manualmente ou clique em um dos botões acima para carregar uma simulação.";
+          atualizarResumo();
+        });
+      }
+
+      aplicarSimulacao("premoldada");
+    })();
+  </script>
+</body>
+</html>
