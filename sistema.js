@@ -317,19 +317,19 @@
       { id: "1-16inc9qBE", titulo: "Obra em andamento 2" }
     ];
 
-    var fotos = [
-      { src: "fotos/obra-nova-1.jpg", titulo: "Obra em andamento 1" },
-      { src: "fotos/obra-nova-4.jpg", titulo: "Obra em andamento 2" },
-      { src: "fotos/obra-nova-6.jpg", titulo: "Estrutura de madeira" },
-      { src: "fotos/obra-nova-7.jpg", titulo: "Obra estrutural" },
-      { src: "fotos/obra-nova-10.jpg", titulo: "Obra em execução" },
-      { src: "fotos/obra-nova-11.jpg", titulo: "Parede e alvenaria" },
-      { src: "fotos/obra-nova-17.jpg", titulo: "Obra em andamento 3" },
-      { src: "fotos/obra-nova-18.jpg", titulo: "Obra em andamento 4" },
-      { src: "fotos/pergolado-2026-1.jpg", titulo: "Pergolado 2026" },
-      { src: "fotos/pergolado-2026-3.jpg", titulo: "Pergolado em execução" },
-      { src: "fotos/pergolado-2026-5.jpg", titulo: "Pergolado sob medida" },
-      { src: "fotos/pergolado-2026-7.jpg", titulo: "Estrutura do pergolado" }
+        var fotos = [
+      { src: "obra-nova-1.jpg", titulo: "Obra em andamento 1" },
+      { src: "obra-nova-4.jpg", titulo: "Obra em andamento 2" },
+      { src: "obra-nova-6.jpg", titulo: "Estrutura de madeira" },
+      { src: "obra-nova-7.jpg", titulo: "Obra estrutural" },
+      { src: "obra-nova-10.jpg", titulo: "Obra em execução" },
+      { src: "obra-nova-11.jpg", titulo: "Parede e alvenaria" },
+      { src: "obra-nova-17.jpg", titulo: "Obra em andamento 3" },
+      { src: "obra-nova-18.jpg", titulo: "Obra em andamento 4" },
+      { src: "pergolado-2026-1.jpg", titulo: "Pergolado 2026" },
+      { src: "pergolado-2026-3.jpg", titulo: "Pergolado em execução" },
+      { src: "pergolado-2026-5.jpg", titulo: "Pergolado sob medida" },
+      { src: "pergolado-2026-7.jpg", titulo: "Estrutura do pergolado" }
     ];
 
     // Vídeos: thumbnail + link
@@ -338,7 +338,7 @@
       div.className = "obra-card-video";
       div.innerHTML =
         '<a href="https://www.youtube.com/shorts/' + video.id + '" target="_blank" rel="noopener" style="display:block; text-decoration:none;">' +
-        '  <img src="https://img.youtube.com/vi/' + video.id + '/hqdefault.jpg" alt="' + video.titulo + '" style="width:100%; height:180px; object-fit:cover; display:block;" />' +
+        '  <img src="https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg" alt="' + video.titulo + '" style="width:100%; height:180px; object-fit:cover; display:block;" />' +
         "</a>" +
         "<span>" + video.titulo + "</span>";
       carrossel.appendChild(div);
