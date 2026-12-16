@@ -3,44 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Serviços | CN Empreendimentos</title>
+  <title>Serviço | CN Empreendimentos</title>
   <link rel="stylesheet" href="estilo.css" />
 </head>
 <body>
-  <div class="container">
-    <header class="cabecalho-box">
-      <a class="marca" href="index.html">
-        <img class="marca-imagem" src="logo.jpg" alt="Logo CN Empreendimentos" />
-        <div class="marca-textos">
-          <span class="marca-titulo">CN Empreendimentos</span>
-          <span class="marca-subtitulo">Engenharia, Obras, Reformas e Carpintaria Nobre</span>
-        </div>
+
+  <header class="topo">
+    <div class="topo-interno">
+      <nav class="menu-topo">
+        <a href="index.html">Início</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <div id="servico-individual"></div>
+    <div id="acesso-rapido-global"></div>
+  </main>
+
+  <footer class="rodape-contato" style="text-align: center; padding: 24px 16px; color: #ffd166; background: #1a0f2e; margin-top: 32px; border-top: 2px solid #ffd166;">
+    <p style="margin: 4px 0; font-size: 14px;">
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Amaral+Costa,+468+-+Campo+Grande,+Rio+de+Janeiro+-+RJ,+23050-260"
+         target="_blank"
+         style="display: inline-flex; align-items: center; gap: 8px; color: #ffd166; text-decoration: none;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffd166">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <span>Rua Amaral Costa, 468 — Campo Grande, Rio de Janeiro/RJ — CEP 23050-260</span>
       </a>
+    </p>
+  </footer>
 
-      <div class="cabecalho-direita">
-        <div class="banner-topo-perguntas">
-          <span class="banner-topo-frase">Quer construir ou reformar?</span>
-          <span class="banner-topo-sub">Orçamento técnico e execução completa</span>
-        </div>
-        <nav class="navegacao">
-          <a href="orcamento.html">Orçamento (Faça Você Mesmo)</a>
-        </nav>
-      </div>
-    </header>
-
-    <div id="segundo-cabecalho-vitrine"></div>
-
-    <main class="layout-duas-colunas">
-      <div class="coluna-esquerda-conteudo" id="conteudo-servico"></div>
-
-      <aside class="caixa">
-        <h2>Todos os Serviços</h2>
-        <hr class="divisor-amarelo" />
-        <div class="grade-acesso" id="menu-servicos-lateral"></div>
-      </aside>
-    </main>
-  </div>
-
+  <!-- LIGHTBOX -->
   <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true">
     <div class="lightbox-conteudo">
       <img id="lightbox-img" src="" alt="" />
@@ -49,13 +43,6 @@
       <div class="lightbox-fechar-aviso">Clique fora da janela para fechar</div>
     </div>
   </div>
-
-  <button type="button" class="whatsapp-flutuante" id="btn-whatsapp-flutuante" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.94 12.94 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm7.56 18.42c-.32.9-1.86 1.72-2.58 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99 0-1.9.99-2.83 1.34-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.39.99 1.63 2.13 2.64 1.46 1.3 2.7 1.7 3.09 1.89.39.19.61.16.84-.1.22-.26.96-1.12 1.22-1.51.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.09.16.09.93-.23 1.83z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </button>
 
   <script src="sistema.js"></script>
 </body>

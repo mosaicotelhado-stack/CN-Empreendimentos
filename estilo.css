@@ -629,3 +629,495 @@ header,
     word-break: break-word;
   }
 }
+
+/* ============================================================ */
+/* CAIXA OBRAS EM ANDAMENTO - PROPORÇÃO IGUAL À VITRINE         */
+/* ============================================================ */
+
+section.caixa .carrossel-obras {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 12px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffd166 #1a0f2e;
+  scroll-behavior: smooth;
+}
+
+section.caixa .carrossel-obras::-webkit-scrollbar { height: 8px; }
+section.caixa .carrossel-obras::-webkit-scrollbar-track { background: #1a0f2e; }
+section.caixa .carrossel-obras::-webkit-scrollbar-thumb { background: #ffd166; border-radius: 4px; }
+
+.obra-card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #ffd166;
+  background: #1a0f2e;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.obra-card:hover { transform: scale(1.03); box-shadow: 0 8px 24px rgba(255,209,102,0.35); }
+.obra-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.obra-card span {
+  display: block; padding: 8px; font-size: 12px; font-weight: 600;
+  color: #ffd166; text-align: center; background: rgba(0,0,0,0.55);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.obra-card-video {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #ffd166;
+  background: #1a0f2e;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.obra-card-video iframe { width: 100%; height: 180px; display: block; border: 0; }
+.obra-card-video span {
+  display: block; padding: 8px; font-size: 12px; font-weight: 600;
+  color: #ffd166; text-align: center; background: rgba(0,0,0,0.55);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.carrossel-controles { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+.carrossel-controles button {
+  background: #1a0f2e; border: 2px solid #ffd166; color: #ffd166;
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  font-size: 22px; line-height: 1; transition: background 0.2s;
+}
+.carrossel-controles button:hover { background: #ffd166; color: #1a0f2e; }
+
+/* ============================================================ */
+/* AJUSTE FINAL: IGUALAR VITRINE E CAIXA DO CARROSSEL           */
+/* ============================================================ */
+
+#segundo-cabecalho-vitrine,
+section.caixa {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#segundo-cabecalho-vitrine {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+section.caixa {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+section.caixa .carrossel-obras {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* ===== IGUALAR LARGURA VITRINE x CAIXA CARROSSEL ===== */
+#segundo-cabecalho-vitrine,
+section.caixa {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Se a vitrine tiver margem/padding diferente da caixa, iguale aqui */
+#segundo-cabecalho-vitrine {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+section.caixa {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* O carrossel não pode estourar a largura */
+section.caixa .carrossel-obras {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* ============================================================ */
+/* IGUALAR LARGURA: VITRINE x OBRAS EM ANDAMENTO                */
+/* ============================================================ */
+
+/* A vitrine deve ter a mesma largura e borda que a caixa do carrossel */
+#segundo-cabecalho-vitrine {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto 16px auto;
+}
+
+#segundo-cabecalho-vitrine .segundo-cabecalho {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #1a0f2e;
+  border: 2px solid #ffd166;
+  border-radius: 14px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* Garante que o trilho não estoure a largura */
+.vitrine-trilho {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+/* Deixa a caixa do carrossel também com o mesmo padding/borda */
+section.caixa {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto 16px auto;
+  padding: 16px;
+}
+
+/* ============================================================ */
+/* VITRINE - TAMANHO CORRETO (desktop e mobile)                 */
+/* ============================================================ */
+
+#segundo-cabecalho-vitrine {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto 16px auto;
+}
+
+#segundo-cabecalho-vitrine .segundo-cabecalho {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #1a0f2e;
+  border: 2px solid #ffd166;
+  border-radius: 14px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.vitrine-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.vitrine-titulo {
+  color: #ffd166;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.vitrine-controles {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vitrine-controles .btn-carrossel {
+  background: #1a0f2e;
+  border: 2px solid #ffd166;
+  color: #ffd166;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.vitrine-trilho {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Cards da vitrine - tamanho controlado (igual ao carrossel de obras) */
+.vitrine-card {
+  flex: 0 0 160px;          /* largura fixa, igual ao card de obra */
+  max-width: 160px;
+  scroll-snap-align: start;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #ffd166;
+  background: #1a0f2e;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.vitrine-card:hover { transform: scale(1.04); }
+
+.vitrine-card img {
+  width: 100%;
+  height: 110px;             /* altura fixa, não estica */
+  object-fit: cover;
+  display: block;
+}
+
+.vitrine-card-titulo {
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffd166;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* No celular, cards um pouco menores para caberem 2 por linha */
+@media (max-width: 480px) {
+  .vitrine-card {
+    flex: 0 0 140px;
+    max-width: 140px;
+  }
+  .vitrine-card img {
+    height: 95px;
+  }
+  .vitrine-titulo {
+    font-size: 12px;
+  }
+}
+
+/* ============================================================ */
+/* LIGHTBOX                                                     */
+/* ============================================================ */
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal.ativo,
+.lightbox-modal[aria-hidden="false"] {
+  display: flex;
+}
+
+.lightbox-conteudo {
+  max-width: 90vw;
+  max-height: 90vh;
+  text-align: center;
+  color: #fff;
+  position: relative;
+}
+
+.lightbox-conteudo img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 12px;
+  border: 3px solid #ffd166;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-titulo {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.lightbox-descricao {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.lightbox-fechar-aviso {
+  margin-top: 12px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* ===== PÁGINA DE SERVIÇO INDIVIDUAL ===== */
+.servico-titulo {
+  color: #ffd166;
+  font-size: 26px;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+.servico-subtitulo {
+  color: #e0d0b0;
+  font-size: 15px;
+  text-align: center;
+  margin: 0 0 16px 0;
+}
+.servico-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.servico-foto-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #ffd166;
+  background: #1a0f2e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.servico-foto-card:hover { transform: scale(1.03); }
+.servico-foto-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.servico-foto-card span {
+  display: block;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffd166;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+.servico-cta {
+  text-align: center;
+  margin: 24px 0;
+}
+
+/* ===== PÁGINA DE SERVIÇO INDIVIDUAL ===== */
+.topo {
+  background: #1a0f2e;
+  border-bottom: 2px solid #ffd166;
+  padding: 12px 16px;
+}
+.topo-interno {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.menu-topo a {
+  color: #ffd166;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  margin-right: 16px;
+}
+.menu-topo a:hover {
+  text-decoration: underline;
+}
+.pagina {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.servico-titulo {
+  color: #ffd166;
+  font-size: 26px;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+.servico-subtitulo {
+  color: #e0d0b0;
+  font-size: 15px;
+  text-align: center;
+  margin: 0 0 16px 0;
+}
+.servico-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.servico-foto-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #ffd166;
+  background: #1a0f2e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.servico-foto-card:hover { transform: scale(1.03); }
+.servico-foto-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.servico-foto-card span {
+  display: block;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffd166;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+.servico-cta {
+  text-align: center;
+  margin: 24px 0;
+}
+
+/* ===== MENU LATERAL "NOSSOS SERVIÇOS" ===== */
+#menu-servicos-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-menu-lateral {
+  display: block;
+  padding: 12px 14px;
+  background: #2a1a3a;
+  border: 1px solid #ffd166;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.item-menu-lateral:hover {
+  background: #3a2a4a;
+  transform: translateY(-2px);
+}
+
+.item-menu-titulo {
+  display: block;
+  color: #ffd166;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.item-menu-sub {
+  display: block;
+  color: #e0d0b0;
+  font-size: 12px;
+  line-height: 1.35;
+}

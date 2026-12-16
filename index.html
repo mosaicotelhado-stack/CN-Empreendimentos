@@ -4,46 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ============================================================ -->
-  <!-- SEO LOCAL - TITLE                                            -->
-  <!-- ============================================================ -->
+  <!-- SEO LOCAL - TITLE -->
   <title>CN Empreendimentos | Carpintaria e Construção em Campo Grande RJ</title>
-  <meta name="description" content="CN Empreendimentos: carpintaria nobre, pergolados, decks, escadas, Rebaixamentos, Casas pré-moldadas e reformas em Campo Grande, RJ. Orçamento grátis pelo WhatsApp." />
+  <meta name="description" content="CN Empreendimentos: carpintaria nobre, pergolados, decks, escadas, casas pré-moldadas e reformas em Campo Grande, RJ. Orçamento grátis pelo WhatsApp." />
   <meta name="author" content="CN Empreendimentos" />
   <meta name="robots" content="index, follow" />
 
-  <!-- ============================================================ -->
-  <!-- OPEN GRAPH (WhatsApp / Facebook / Instagram)                 -->
-  <!-- ============================================================ -->
+  <!-- OPEN GRAPH -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cnempreendimento.com/" />
   <meta property="og:title" content="CN Empreendimentos | Carpintaria e Construção em Campo Grande RJ" />
-  <meta property="og:description" content="Carpintaria nobre, pergolados, decks, escadas, Rebaixamentos, Casas pré-moldadas e reformas em Campo Grande, RJ. Orçamento grátis pelo WhatsApp." />
+  <meta property="og:description" content="Carpintaria nobre, pergolados, decks, escadas e reformas em Campo Grande, RJ. Orçamento grátis pelo WhatsApp." />
   <meta property="og:image" content="https://cnempreendimento.com/logo.jpg" />
   <meta property="og:locale" content="pt_BR" />
 
-  <!-- ============================================================ -->
-  <!-- TWITTER CARD                                                 -->
-  <!-- ============================================================ -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CN Empreendimentos | Carpintaria em Campo Grande RJ" />
-  <meta name="twitter:description" content="Carpintaria nobre, pergolados, decks, escadas, Rebaixamentos, Casas pré-moldadas e reformas em Campo Grande, RJ. Orçamento grátis pelo WhatsApp." />
-  <meta name="twitter:image" content="https://cnempreendimento.com/logo.jpg" />
-
-  <!-- ============================================================ -->
-  <!-- CSS (mantém o seu)                                           -->
-  <!-- ============================================================ -->
+  <!-- CSS -->
   <link rel="stylesheet" href="estilo.css" />
 
-  <!-- ============================================================ -->
-  <!-- DADOS ESTRUTURADOS (JSON-LD) - SEO LOCAL                     -->
-  <!-- ============================================================ -->
+  <!-- DADOS ESTRUTURADOS (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "CN Empreendimentos",
-    "description": "Carpintaria nobre, pergolados, decks, escadas, casas pré-moldadas, Rebaixamentos e reformas em Campo Grande e Todo Estado do RJ.",
+    "description": "Carpintaria nobre, pergolados, decks, escadas, casas pré-moldadas e reformas em Campo Grande, RJ.",
     "url": "https://cnempreendimento.com/",
     "telephone": "+55-21-98372-9981",
     "image": "https://cnempreendimento.com/logo.jpg",
@@ -58,11 +42,11 @@
     },
     "areaServed": [
       { "@type": "Place", "name": "Campo Grande" },
-      { "@type": "Place", "name": "NIteroi" },
-      { "@type": "Place", "name": "Baixada Fluminense" },
-      { "@type": "Place", "name": "Costa Verde" },
-      { "@type": "Place", "name": "Região dos Lagoas" },
-      { "@type": "Place", "name": "Região Serrana do RJ" }
+      { "@type": "Place", "name": "Santíssimo" },
+      { "@type": "Place", "name": "Senador Vasconcelos" },
+      { "@type": "Place", "name": "Inhoaíba" },
+      { "@type": "Place", "name": "Cosmos" },
+      { "@type": "Place", "name": "Paciência" }
     ],
     "openingHoursSpecification": [
       {
@@ -77,14 +61,13 @@
         "opens": "08:00",
         "closes": "12:00"
       }
-          ],
+    ],
     "sameAs": [
       "https://www.instagram.com/cnempreendimentos/"
     ]
   }
   </script>
 </head>
-
 <body>
   <div class="container">
     <header class="cabecalho-box">
@@ -107,8 +90,21 @@
       </div>
     </header>
 
+    <!-- VITRINE DE SERVIÇOS EM DESTAQUE -->
     <div id="segundo-cabecalho-vitrine"></div>
 
+    <!-- NOVA CAIXA: OBRAS EM ANDAMENTO (abaixo da vitrine) -->
+    <section class="caixa" style="margin-top: 16px; margin-bottom: 16px;">
+      <h2>Obras em Andamento</h2>
+      <hr class="divisor-amarelo" />
+      <div class="carrossel-obras" id="carrossel-obras"></div>
+      <div class="carrossel-controles">
+        <button type="button" id="btn-obra-prev" aria-label="Anterior">‹</button>
+        <button type="button" id="btn-obra-next" aria-label="Próxima">›</button>
+      </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL EM DUAS COLUNAS -->
     <main class="layout-duas-colunas">
       <div class="coluna-esquerda-conteudo">
         <section class="caixa">
@@ -153,6 +149,7 @@
         </section>
       </div>
 
+      <!-- COLUNA DA DIREITA: APENAS "NOSSOS SERVIÇOS" -->
       <aside class="caixa">
         <h2>Nossos Serviços</h2>
         <hr class="divisor-amarelo" />
@@ -161,6 +158,7 @@
     </main>
   </div>
 
+  <!-- LIGHTBOX -->
   <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true">
     <div class="lightbox-conteudo">
       <img id="lightbox-img" src="" alt="" />
@@ -170,12 +168,45 @@
     </div>
   </div>
 
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
   <button type="button" class="whatsapp-flutuante" id="btn-whatsapp-flutuante" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.94 12.94 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm7.56 18.42c-.32.9-1.86 1.72-2.58 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99 0-1.9.99-2.83 1.34-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.39.99 1.63 2.13 2.64 1.46 1.3 2.7 1.7 3.09 1.89.39.19.61.16.84-.1.22-.26.96-1.12 1.22-1.51.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.09.16.09.93-.23 1.83z"/>
     </svg>
     <span>WhatsApp</span>
   </button>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape-contato" style="text-align: center; padding: 24px 16px; color: #ffd166; background: #1a0f2e; margin-top: 32px; border-top: 2px solid #ffd166;">
+    <p style="margin: 4px 0; font-size: 14px;">
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Amaral+Costa,+468+-+Campo+Grande,+Rio+de+Janeiro+-+RJ,+23050-260" 
+         target="_blank" 
+         style="display: inline-flex; align-items: center; gap: 8px; color: #ffd166; text-decoration: none;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffd166">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <span>Rua Amaral Costa, 468 — Campo Grande, Rio de Janeiro/RJ — CEP 23050-260</span>
+      </a>
+    </p>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 12px;">
+      <a href="https://www.instagram.com/cnempreendimentos/" target="_blank" aria-label="Instagram" style="display: inline-flex; align-items: center; gap: 8px; color: #ffd166; text-decoration: none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+
+      <a href="https://wa.me/55219983729981" target="_blank" aria-label="WhatsApp" style="display: inline-flex; align-items: center; gap: 8px; color: #ffd166; text-decoration: none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </footer>
 
   <script src="sistema.js"></script>
 </body>
